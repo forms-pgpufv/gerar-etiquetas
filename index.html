@@ -7,21 +7,27 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: coluna de controles à esquerda, folha de etiquetas em tamanho proporcional à direita; empilha no celular. */
 :root {
-  --bg: #f2f4f2;
+  /* Cores institucionais (Manual de Identidade Visual UFV, 2024):
+     vermelho RGB 144,24,18 · amarelo RGB 209,167,5 · preto RGB 51,51,51 */
+  --ufv-vermelho: #901812;
+  --ufv-amarelo: #d1a705;
+  --ufv-preto: #333333;
+  --bg: #f6f5f3;
   --surface: #ffffff;
-  --fg: #14191a;
-  --muted: #566267;
-  --line: #d8dedb;
-  --accent: #0d5b4c;
+  --fg: var(--ufv-preto);
+  --muted: #5f5b57;
+  --line: #dcd8d3;
+  --accent: var(--ufv-vermelho);
   --accent-fg: #ffffff;
-  --accent-soft: #e0efeb;
-  --warn: #8a4b00;
-  --warn-soft: #fdf0dc;
-  --err: #a12a2a;
+  --accent-soft: #f5ebe9;
+  --warn: #7a5a00;
+  --warn-soft: #faf1cf;
+  --err: #c4320a;
+  --font-brand: "Liberation Sans Narrow", "Arial Narrow", "Archivo Narrow", "Roboto Condensed", sans-serif;
   --paper: #ffffff;
   --paper-ink: #000000;
   --paper-line: #b9c0bd;
@@ -30,34 +36,34 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1312;
-    --surface: #171c1b;
-    --fg: #e6ece9;
-    --muted: #93a09b;
-    --line: #29312f;
-    --accent: #5fc9b0;
-    --accent-fg: #07201a;
-    --accent-soft: #17302a;
-    --warn: #f0b765;
-    --warn-soft: #2b2113;
-    --err: #ff8f8f;
-    --paper-line: #5a6361;
+    --bg: #1a1615;
+    --surface: #25201e;
+    --fg: #eee9e5;
+    --muted: #b2a8a2;
+    --line: #3e3532;
+    --accent: #e2726a;
+    --accent-fg: #1c0b09;
+    --accent-soft: #3b2421;
+    --warn: #e3c35a;
+    --warn-soft: #2e2711;
+    --err: #ff8a80;
+    --paper-line: #6a605c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f1312;
-  --surface: #171c1b;
-  --fg: #e6ece9;
-  --muted: #93a09b;
-  --line: #29312f;
-  --accent: #5fc9b0;
-  --accent-fg: #07201a;
-  --accent-soft: #17302a;
-  --warn: #f0b765;
-  --warn-soft: #2b2113;
-  --err: #ff8f8f;
-  --paper-line: #5a6361;
+  --bg: #1a1615;
+  --surface: #25201e;
+  --fg: #eee9e5;
+  --muted: #b2a8a2;
+  --line: #3e3532;
+  --accent: #e2726a;
+  --accent-fg: #1c0b09;
+  --accent-soft: #3b2421;
+  --warn: #e3c35a;
+  --warn-soft: #2e2711;
+  --err: #ff8a80;
+  --paper-line: #6a605c;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -67,19 +73,26 @@ body {
   font-family: var(--font-ui);
   font-size: 15px;
   line-height: 1.5;
-  padding-block: 24px 40px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  margin: 0;
 }
-.wrap { max-width: 1120px; margin: 0 auto; }
+.brandbar { background: var(--ufv-vermelho); color: #fff; border-bottom: 5px solid var(--ufv-amarelo);
+  padding: 14px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
+.brandbar .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.brandbar .inst { font-family: var(--font-brand); font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+.brandbar .unit { font-family: var(--font-brand); font-weight: 500; font-size: 14px; letter-spacing: .03em; opacity: .9; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 24px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.foot { max-width: 1120px; margin: 8px auto 32px; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  font-size: 13px; color: var(--muted); }
+.foot span { display: block; border-top: 1px solid var(--line); padding-top: 14px; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 24px; }
-h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1 { font-family: var(--font-brand); font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--accent); margin: 0; text-wrap: balance; }
 .spec { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; }
 .grid { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
 @media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
-h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; padding: 16px; min-width: 0; }
+h2 { font-family: var(--font-brand); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg); margin: 0 0 12px; padding-left: 8px; border-left: 4px solid var(--ufv-amarelo); line-height: 1.2; }
 
 .drop {
   position: relative; display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
@@ -99,7 +112,8 @@ h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacin
 .btn:hover:not(:disabled) { border-color: var(--accent); }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); width: 100%; font-size: 16px; padding: 12px 14px; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); border-bottom: 3px solid var(--ufv-amarelo); width: 100%; font-family: var(--font-brand); font-weight: 700; font-size: 17px; letter-spacing: .05em; text-transform: uppercase; padding: 11px 14px 9px; border-radius: 4px; }
+.btn.primary:hover:not(:disabled) { filter: brightness(.9); }
 .btn.small { padding: 6px 10px; font-size: 13px; }
 .link { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -140,6 +154,7 @@ details p { font-size: 13px; color: var(--muted); margin: 8px 0 12px; }
 
 </head>
 <body>
+<div class="brandbar" role="banner"><div class="in"><span class="inst">Universidade Federal de Viçosa</span><span class="unit">Gerador de etiquetas</span></div></div>
 <div class="wrap">
   <header>
     <h1>Gerador de Etiquetas</h1>
@@ -209,6 +224,7 @@ details p { font-size: 13px; color: var(--muted); margin: 8px 0 12px; }
     </section>
   </div>
 </div>
+<footer class="foot"><span>Desenvolvido por Flávio Magno, com apoio de IA.</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
